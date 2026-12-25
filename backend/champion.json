@@ -1,0 +1,10 @@
+{
+  "n_estimators": 100,
+  "max_depth": 2,
+  "learning_rate": 0.04,
+  "min_samples_leaf": 4,
+  "random_state": 42,
+  "generation": 1,
+  "accuracy": 52.5,
+  "avg_error": 2.03
+}

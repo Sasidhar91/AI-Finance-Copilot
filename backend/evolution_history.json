@@ -1,0 +1,122 @@
+[
+  {
+    "candidate": {
+      "generation": 1,
+      "n_estimators": 250,
+      "max_depth": 3,
+      "learning_rate": 0.06,
+      "min_samples_leaf": 4,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 50.28,
+      "predictions": 360,
+      "avg_error": 2.17
+    }
+  },
+  {
+    "candidate": {
+      "generation": 1,
+      "n_estimators": 150,
+      "max_depth": 2,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 8,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 48.89,
+      "predictions": 360,
+      "avg_error": 2.05
+    }
+  },
+  {
+    "candidate": {
+      "generation": 1,
+      "n_estimators": 100,
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "min_samples_leaf": 6,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 48.89,
+      "predictions": 360,
+      "avg_error": 2.09
+    }
+  },
+  {
+    "generation": 1,
+    "candidate": {
+      "n_estimators": 200,
+      "max_depth": 2,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 2,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 50.56,
+      "predictions": 360,
+      "avg_error": 2.1
+    }
+  },
+  {
+    "generation": 1,
+    "candidate": {
+      "n_estimators": 100,
+      "max_depth": 2,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 4,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 52.5,
+      "predictions": 360,
+      "avg_error": 2.03
+    }
+  },
+  {
+    "generation": 1,
+    "candidate": {
+      "n_estimators": 200,
+      "max_depth": 1,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 4,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 51.94,
+      "predictions": 360,
+      "avg_error": 2.03
+    }
+  },
+  {
+    "generation": 1,
+    "candidate": {
+      "n_estimators": 100,
+      "max_depth": 2,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 4,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 52.5,
+      "predictions": 360,
+      "avg_error": 2.03
+    }
+  },
+  {
+    "generation": 1,
+    "candidate": {
+      "n_estimators": 200,
+      "max_depth": 2,
+      "learning_rate": 0.04,
+      "min_samples_leaf": 6,
+      "random_state": 42
+    },
+    "result": {
+      "accuracy": 49.72,
+      "predictions": 360,
+      "avg_error": 2.11
+    }
+  }
+]

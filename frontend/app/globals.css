@@ -1,0 +1,447 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+
+  --bg: #07101f;
+  --bg-secondary: #0b1628;
+  --panel: #101d31;
+  --panel-hover: #14233a;
+  --border: #243652;
+  --border-light: #304563;
+
+  --text: #f4f7fb;
+  --text-secondary: #b5c1d2;
+  --text-muted: #718198;
+
+  --accent: #3b9cff;
+  --accent-bright: #55b2ff;
+
+  --gain: #20d99a;
+  --loss: #ff5c5c;
+  --warning: #f5b83d;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 50% -20%,
+      rgba(45, 104, 180, 0.12),
+      transparent 45%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+/* --------------------------------------------------
+   GLOBAL ELEMENTS
+-------------------------------------------------- */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(59, 156, 255, 0.3);
+  color: white;
+}
+
+/* --------------------------------------------------
+   PROFESSIONAL PANELS
+-------------------------------------------------- */
+
+.panel {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 29, 49, 0.98),
+    rgba(11, 22, 40, 0.98)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.panel:hover {
+  border-color: var(--border-light);
+}
+
+/* --------------------------------------------------
+   TYPOGRAPHY
+-------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6f819c;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------
+   INPUTS
+-------------------------------------------------- */
+
+input {
+  color: var(--text);
+}
+
+input::placeholder {
+  color: #718198;
+  opacity: 1;
+}
+
+input:focus {
+  outline: none;
+}
+
+/* Search / stock inputs */
+
+.stock-search,
+input[type="text"] {
+  background: #0c1729;
+  color: #f4f7fb;
+  border: 1px solid #2b4262;
+  border-radius: 9px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.stock-search:hover,
+input[type="text"]:hover {
+  border-color: #3c5b82;
+}
+
+.stock-search:focus,
+input[type="text"]:focus {
+  background: #0d192c;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px rgba(59, 156, 255, 0.12),
+    0 0 20px rgba(59, 156, 255, 0.05);
+}
+
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
+
+button {
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 100ms ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------
+   MARKET COLORS
+-------------------------------------------------- */
+
+.text-gain {
+  color: var(--gain);
+}
+
+.text-loss {
+  color: var(--loss);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+/* --------------------------------------------------
+   TICKER TAPE
+-------------------------------------------------- */
+
+.ticker-bar {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #091426;
+  border-bottom: 1px solid #1e304b;
+
+  white-space: nowrap;
+}
+
+.scroll-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+
+.scroll-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* --------------------------------------------------
+   SCROLLBARS
+-------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081222;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263a56;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36516f;
+}
+
+/* --------------------------------------------------
+   STOCK CHART AREA
+-------------------------------------------------- */
+
+.chart-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.chart-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.018) 50%,
+      transparent 100%
+    );
+}
+
+/* --------------------------------------------------
+   STOCK SYMBOL BUTTONS
+-------------------------------------------------- */
+
+.symbol-button {
+  border: 1px solid #2b3e5a;
+  background: #101d31;
+  color: #8fa0b8;
+  border-radius: 999px;
+
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.symbol-button:hover {
+  color: white;
+  border-color: #46658b;
+  background: #172740;
+}
+
+.symbol-button.active {
+  color: white;
+  background: #0879c9;
+  border-color: #168bdc;
+}
+
+/* --------------------------------------------------
+   METRIC CARDS
+-------------------------------------------------- */
+
+.metric-card {
+  background: rgba(9, 20, 36, 0.7);
+  border: 1px solid #223651;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #718198;
+}
+
+.metric-value {
+  margin-top: 5px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------
+   TABLES
+-------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #718198;
+
+  text-align: left;
+  padding: 10px 12px;
+
+  border-bottom: 1px solid #243652;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(36, 54, 82, 0.65);
+  font-size: 0.85rem;
+}
+
+tr {
+  transition: background 120ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(40, 76, 118, 0.12);
+}
+
+/* --------------------------------------------------
+   STATUS BADGES
+-------------------------------------------------- */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 9px;
+
+  border-radius: 999px;
+
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-badge.gain {
+  color: var(--gain);
+  background: rgba(32, 217, 154, 0.09);
+  border: 1px solid rgba(32, 217, 154, 0.2);
+}
+
+.status-badge.loss {
+  color: var(--loss);
+  background: rgba(255, 92, 92, 0.09);
+  border: 1px solid rgba(255, 92, 92, 0.2);
+}
+
+.status-badge.warning {
+  color: var(--warning);
+  background: rgba(245, 184, 61, 0.09);
+  border: 1px solid rgba(245, 184, 61, 0.2);
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+  .eyebrow {
+    font-size: 0.6rem;
+  }
+
+  .panel {
+    border-radius: 8px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* --------------------------------------------------
+   REDUCED MOTION
+-------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
